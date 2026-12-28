@@ -1,0 +1,5 @@
+{
+    global:
+        Java_com_summerstone_app_playback_audio_bitperfect_*;
+    local: *;
+};

@@ -1,0 +1,22 @@
+# Android Auto's start-up path. Profiles recorded from the phone UI (#2053) can't reach it:
+# only a trusted controller such as Android Auto may bind the library session, so the generator
+# can't record it. Without these rules the car path is only precompiled while a blanket
+# wildcard profile is in place.
+HSPLcom/music/summerstone/playback/PlaybackService$MediaLibraryCallback;->**(**)**
+HSPLcom/music/summerstone/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
+HSPLcom/music/summerstone/playback/CarArtwork;->**(**)**
+HSPLcom/music/summerstone/playback/CarArtworkProvider;->**(**)**
+HSPLcom/music/summerstone/playback/ShortLivedCache;->**(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*forCar*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*withInlineCovers*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*createFolderItem*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*createGridPlaylistItem*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*createInfoItem*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*loadFailedItem*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*autoBrowseItems*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*browsePage*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*fetchBrowsePage*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*browseItemToGridItem*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*buildContentStyleBundle*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*playableStyleFor*(**)**
+HSPLcom/music/summerstone/playback/PlaybackService;->*paginate*(**)**

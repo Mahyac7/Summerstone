@@ -1,0 +1,61 @@
+name: Build Debug APK
+
+# Builds an installable, debug-signed APK that needs no secrets or keystore.
+# Run it from the Actions tab (Run workflow) or let it run on every push to
+# main. The APK is attached to the run as a downloadable artifact.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Let a newer push cancel an in-flight build of the same ref.
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # The build reads these from local.properties. They are optional for a
+      # debug build (empty values just disable the matching features), so the
+      # file is written from secrets when present and left blank otherwise —
+      # the build still succeeds either way.
+      - name: Write local.properties
+        run: |
+          {
+            echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}"
+            echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}"
+            echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}"
+            echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}"
+          } > local.properties
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # Debug build is signed with Android's standard debug key, so the output
+      # APK installs on a device without any keystore configuration.
+      - name: Build prod debug APK
+        run: ./gradlew assembleProdDebug --stacktrace
+
+      - name: Upload phone debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: summerstone-phone-prod-debug
+          path: app/build/outputs/apk/prod/debug/*.apk
+          if-no-files-found: error

@@ -15,6 +15,10 @@ concurrency:
   group: debug-apk-${{ github.ref }}
   cancel-in-progress: true
 
+# Needed so the job can publish the APK to a GitHub Release.
+permissions:
+  contents: write
+
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
@@ -59,3 +63,31 @@ jobs:
           name: summerstone-phone-prod-debug
           path: app/build/outputs/apk/prod/debug/*.apk
           if-no-files-found: error
+
+      # Rename the installable APKs to friendly names so the Release carries
+      # "Summerstone.apk" (universal, installs on any phone) rather than the
+      # Gradle artifact name. The universal build is the default download.
+      - name: Rename APKs for release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p release-apks
+          cp app/build/outputs/apk/prod/debug/app-prod-universal-debug.apk release-apks/Summerstone.apk
+          cp app/build/outputs/apk/prod/debug/app-prod-arm64-v8a-debug.apk release-apks/Summerstone-arm64.apk
+
+      # Publish to a single rolling "latest" release so the README can link a
+      # stable, direct download URL. Each main build replaces the files.
+      - name: Publish APK to the latest release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Summerstone (latest build)
+          body: |
+            Latest Summerstone debug build, rebuilt automatically on every push to `main`.
+
+            - **Summerstone.apk** — universal, installs on any Android phone (Android 8.0+).
+            - **Summerstone-arm64.apk** — smaller, for modern 64-bit phones.
+
+            Signed with Android's debug key, so it installs without any extra setup.
+          files: release-apks/*.apk
+          make_latest: true

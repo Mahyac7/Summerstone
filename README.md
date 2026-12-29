@@ -65,13 +65,17 @@
 
 <div align="center">
 <h1><a id="download"></a>Download</h1>
+
+### [⬇ Download Summerstone.apk](https://github.com/PoetraTesy/Summerstone/releases/latest/download/Summerstone.apk)
+
 </div>
 
-Grab the latest APK from the [Releases](https://github.com/PoetraTesy/Summerstone/releases) page. Sideloading needs "Install unknown apps" enabled for whichever app you download it with.
+The link above downloads the APK directly, no zip to extract. It installs on any Android phone (Android 8.0 / API 26 or newer).
 
-Builds also come out of GitHub Actions: open the [Actions tab](https://github.com/PoetraTesy/Summerstone/actions), pick a successful **Build Debug APK** run, and download the `summerstone-phone-prod-debug` artifact. Install `app-prod-arm64-v8a-debug.apk` for most phones, or `app-prod-universal-debug.apk` if you are unsure of your device's architecture.
+- **[Summerstone.apk](https://github.com/PoetraTesy/Summerstone/releases/latest/download/Summerstone.apk)** — universal build, works on every phone.
+- **[Summerstone-arm64.apk](https://github.com/PoetraTesy/Summerstone/releases/latest/download/Summerstone-arm64.apk)** — smaller, for modern 64-bit phones.
 
-Android 8.0 (API 26) or newer is required.
+Sideloading needs "Install unknown apps" enabled for whichever app you open the APK with. Every push to `main` rebuilds and replaces these files automatically through GitHub Actions.
 
 ---
 
